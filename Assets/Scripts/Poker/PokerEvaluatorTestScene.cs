@@ -27,13 +27,15 @@ public sealed class PokerEvaluatorTestScene : MonoBehaviour
     private Font font;
     private bool manualSeats;
     private Text modeLabel;
+    [SerializeField, InspectorName("AI Interaction Cooldown")]
+    private PokerInteractionCooldown aiInteractionCooldown = new PokerInteractionCooldown();
     private readonly PokerEnemyTurns enemyTurns = new PokerEnemyTurns();
     private bool CanActManually => Game != null && Game.ActingPlayerIndex >= 0
         && (manualSeats || Game.ActingPlayerIndex == Game.ControlledPlayerIndex);
 
     private void Update()
     {
-        if (!manualSeats) enemyTurns.Tick(Game, Time.unscaledTimeAsDouble);
+        if (!manualSeats) enemyTurns.Tick(Game, Time.unscaledTimeAsDouble, aiInteractionCooldown);
     }
     private void OnDisable() => enemyTurns.Cancel();
 

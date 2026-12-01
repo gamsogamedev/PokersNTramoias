@@ -24,6 +24,13 @@ public class PokerTableView : MonoBehaviour
     public RectTransform boardContainer;
     public RectTransform reservedContainer;
 
+    [Header("Indicador de turno")]
+    [SerializeField] private Image[] seatCharacters;
+    [SerializeField] private Shader turnOutlineShader;
+    private Material turnOutlineMaterial;
+    private Image outlinedCharacter;
+    private Material previousMaterial;
+
     [Header("Opções")]
     [Tooltip("Ligado: mostra as mãos de todos. Desligado: só a mão do jogador controlado (comparsa) fica virada para cima.")]
     public bool showAllHands = false;
@@ -41,6 +48,8 @@ public class PokerTableView : MonoBehaviour
     public TMP_Text potText;
     [Tooltip("Um texto por jogador, na ordem dos índices: quanto ele apostou NESTA rodada")]
     public TMP_Text[] playerBetTexts;
+    [Tooltip("Saldo de fichas de cada jogador, na ordem dos assentos")]
+    [SerializeField] private TMP_Text[] playerBalanceTexts;
     [Tooltip("Esconde o texto quando o jogador ainda não apostou nada na rodada")]
     public bool hideZeroBets = true;
 
@@ -65,6 +74,9 @@ public class PokerTableView : MonoBehaviour
     {
         if (dealer != null) dealer.StateChanged -= OnStateChanged;
         UnbindPeekButtons();
+        SetOutlinedCharacter(null);
+        if (turnOutlineMaterial != null) Destroy(turnOutlineMaterial);
+        turnOutlineMaterial = null;
     }
 
     private void OnStateChanged(PokerGameEvent change) => Refresh();
@@ -154,6 +166,11 @@ public class PokerTableView : MonoBehaviour
     {
         PokerGameSnapshot state = dealer.Game.CaptureSnapshot();
 
+        int seat = state.ActingPlayerIndex;
+        SetOutlinedCharacter(!state.IsHandOver && state.MatchOutcome == PokerMatchOutcome.InProgress
+            && seatCharacters != null && seat >= 0 && seat < seatCharacters.Length
+            ? seatCharacters[seat] : null);
+
         // Mãos dos jogadores
         for (int i = 0; i < playerHandContainers.Length; i++)
         {
@@ -196,9 +213,30 @@ public class PokerTableView : MonoBehaviour
         UpdateResult(state);
     }
 
+    private void SetOutlinedCharacter(Image character)
+    {
+        if (character == outlinedCharacter) return;
+        if (outlinedCharacter != null) outlinedCharacter.material = previousMaterial;
+        outlinedCharacter = character;
+        if (character == null || turnOutlineShader == null) return;
+
+        if (turnOutlineMaterial == null) turnOutlineMaterial = new Material(turnOutlineShader);
+        previousMaterial = character.material;
+        character.material = turnOutlineMaterial;
+    }
+
     private void UpdateBets(PokerGameSnapshot state)
     {
         if (potText != null) potText.text = $"Pote: {state.Pot}";
+
+        if (playerBalanceTexts != null)
+        {
+            for (int i = 0; i < playerBalanceTexts.Length; i++)
+            {
+                if (playerBalanceTexts[i] != null)
+                    playerBalanceTexts[i].text = i < state.Players.Count ? $"Fichas: {state.Players[i].Chips}" : "";
+            }
+        }
 
         if (playerBetTexts == null) return;
         for (int i = 0; i < playerBetTexts.Length; i++)
