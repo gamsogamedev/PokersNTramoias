@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="b71744e3-0485-4a91-af6f-02494d79c580" name="Changes" comment="" />
+    <list default="true" id="b71744e3-0485-4a91-af6f-02494d79c580" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Main.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Main.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PokerTableView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PokerTableView.cs" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -36,7 +39,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "Naga",
+    "git-widget-placeholder": "feature/shader-outline",
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
   }
@@ -92,6 +95,7 @@
       <workItem from="1794874077518" duration="8132000" />
       <workItem from="1795472286698" duration="1013000" />
       <workItem from="1795480849828" duration="156000" />
+      <workItem from="1796086474284" duration="31000" />
     </task>
     <servers />
   </component>
