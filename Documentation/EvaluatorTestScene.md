@@ -27,7 +27,7 @@ built at runtime and needs no Inspector wiring or card sprite assets.
    the match ends, **Nova partida** restores the starting stacks and clears both
    suspicion and the swap count.
 
-Enemy seats act automatically after 2–5 seconds. Click **Controle: IA** to take
+Enemy seats act automatically after a random delay of 1–2 seconds by default. Adjust **AI Interaction Cooldown** on the evaluator component in the Inspector. Click **Controle: IA** to take
 manual control of every seat. Click **Controle: manual** to resume the AI with a
 fresh delay. Reveals, swaps and new hands still use their existing buttons. The settlement
 line in each active panel shows the chips returned to that seat, including side pots.

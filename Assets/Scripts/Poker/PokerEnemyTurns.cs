@@ -2,6 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 
+[Serializable]
+internal sealed class PokerInteractionCooldown
+{
+    [UnityEngine.Min(0)] public float minimumSeconds = 1f;
+    [UnityEngine.Min(0)] public float maximumSeconds = 2f;
+
+    internal double Sample(Random random)
+    {
+        double minimum = Math.Max(0, minimumSeconds);
+        double maximum = Math.Max(minimum, maximumSeconds);
+        return minimum + (maximum - minimum) * random.NextDouble();
+    }
+}
+
 /// <summary>Frame-driven controller shared by the game and evaluator. Only Tick submits actions.</summary>
 internal sealed class PokerEnemyTurns
 {
@@ -29,7 +43,7 @@ internal sealed class PokerEnemyTurns
         sampler = null;
     }
 
-    internal void Tick(PokerGameState game, double now)
+    internal void Tick(PokerGameState game, double now, PokerInteractionCooldown cooldown)
     {
         if (game == null || game.ActingPlayerIndex < 0 || game.ActingPlayerIndex == game.ControlledPlayerIndex)
         {
@@ -61,7 +75,7 @@ internal sealed class PokerEnemyTurns
                 : new EnemyEquitySampler(next, new Random(random.Next()));
             turn = next;
             version = game.Version;
-            deadline = now + 2 + 3 * random.NextDouble();
+            deadline = now + cooldown.Sample(random);
         }
 
         // Bound main-thread work per frame, including on platforms without worker threads.

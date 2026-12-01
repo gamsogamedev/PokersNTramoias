@@ -36,10 +36,12 @@ public class DealerManager : MonoBehaviour
     private UnityEngine.Events.UnityAction[] swapActions;
 
     [SerializeField] private Image suspicionFill;
+    [SerializeField, InspectorName("AI Interaction Cooldown")]
+    private PokerInteractionCooldown aiInteractionCooldown = new PokerInteractionCooldown();
     private readonly PokerEnemyTurns enemyTurns = new PokerEnemyTurns();
     private bool PlayerCanAct => Game != null && Game.ActingPlayerIndex == Game.ControlledPlayerIndex;
 
-    private void Update() => enemyTurns.Tick(Game, Time.unscaledTimeAsDouble);
+    private void Update() => enemyTurns.Tick(Game, Time.unscaledTimeAsDouble, aiInteractionCooldown);
     private void OnDisable() => enemyTurns.Cancel();
 
     private void Start()
